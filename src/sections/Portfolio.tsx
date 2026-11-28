@@ -1,3 +1,5 @@
+import cometImg from "./Portfolio/cometCapture.png"
+import cometURL from '/comet-ii-x/index.html?url'
 import cpuShowcaseImg from "./Portfolio/cpuShowcaseCapture.png"
 import showcaseURL from '/cpu-showcase/index.html?url'
 import pdfWriterImg from "./Portfolio/pdfWriterCapture.png"
@@ -7,6 +9,19 @@ import portfolioImg from "./Portfolio/portfolioCapture.png"
 export default function Portfolio() {
     return (<section className="space-y-10">
         <h1 className="text-xl text-center my-4">作ってるおもちゃ[WIP]</h1>
+
+        <div className="">
+            <a href={cometURL} target="_blank">
+                <img src={cometImg} className="transition hover:scale-110 active:scale-110 rounded-lg border shadow-md" />
+            </a>
+            <p className="m-4">
+                COMET II/X シミュレータ。IPA の COMET II を OS が載るように拡張中。今は CPU コアのシミュレータまで。
+                <br />
+                <span className="text-sm">
+                    made with: Haxe, TypeScript, React.js, TailwindCSS, Vite
+                </span>
+            </p>
+        </div>
 
         <div className="">
             <a href={showcaseURL} target="_blank">

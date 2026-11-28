@@ -25,3 +25,17 @@ cd ..
 # コピー先が残っていると public/cpu-showcase/public/ に入れ子でコピーされるため先に消す
 rm -rf public/cpu-showcase
 cp -r cpu-showcase/public public/cpu-showcase
+
+# COMET-II-X
+# Haxe のコア（sim/dist/）をビルドしてから、web/ の Vite + React をビルドする。
+# サイト内の /comet-ii-x/ で配信するので、base はサブモジュール側を変えずにここで渡す
+cd COMET-II-X
+npm install
+npx lix download
+npx task build
+cd web
+npm install
+npm run build -- --base=/comet-ii-x/
+cd ../..
+rm -rf public/comet-ii-x
+cp -r COMET-II-X/web/dist public/comet-ii-x

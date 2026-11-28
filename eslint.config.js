@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist'] },
+  // サブモジュールとそのビルド成果物は各リポジトリ側で lint する
+  { ignores: ['dist', 'public', 'PDF-Writer', 'cpu-showcase', 'COMET-II-X'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

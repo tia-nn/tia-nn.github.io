@@ -2,16 +2,17 @@
 
 個人のポートフォリオサイトです。<https://tia-nn.github.io/>
 
-経歴・スキル・作ったもの・連絡先を1ページにまとめています。作品のうち次の2つは別リポジトリで開発していて、このサイトの中に同梱して公開しています。
+経歴・スキル・作ったもの・連絡先を1ページにまとめています。作品のうち次の3つは別リポジトリで開発していて、このサイトの中に同梱して公開しています。
 
 | 作品 | 内容 | リポジトリ | 公開パス |
 | --- | --- | --- | --- |
 | cpu-showcase | CPU 回路シミュレーター（SystemVerilog → Verilator → emscripten） | [tia-nn/cpu-showcase](https://github.com/tia-nn/cpu-showcase) | `/cpu-showcase/` |
 | PDF-Writer | テキストで編集する PDF ライブエディタ（Antlr4 + Monaco Editor） | [tia-nn/PDF-Writer](https://github.com/tia-nn/PDF-Writer) | `/pdf-writer/` |
+| COMET-II-X | COMET II を拡張した CPU のシミュレータ（Haxe + React）。`stage1` タグに固定 | [tia-nn/COMET-II-X](https://github.com/tia-nn/COMET-II-X) | `/comet-ii-x/` |
 
 ## 技術スタック
 
-React 19 / TypeScript / Vite 6 / Tailwind CSS v4 (beta) / devicon
+React 19 / TypeScript 6 / Vite 8 / Tailwind CSS v4 / devicon
 
 ## ディレクトリ構成
 
@@ -23,7 +24,8 @@ src/
 public/
   cpu-showcase/        サブモジュールのビルド成果物（all.sh が配置）
   pdf-writer/          同上
-PDF-Writer/, cpu-showcase/   git submodule
+  comet-ii-x/          同上
+PDF-Writer/, cpu-showcase/, COMET-II-X/   git submodule
 dist/                  ビルド結果。GitHub Pages 配信用にコミットしている
 ```
 
@@ -36,7 +38,7 @@ npm run dev
 
 ## ビルドとデプロイ
 
-1. サブモジュールの作品をビルドして `public/` に配置します。PDF-Writer の ANTLR パーサ生成に docker-compose を使います。
+1. サブモジュールの作品をビルドして `public/` に配置します。PDF-Writer の ANTLR パーサ生成に docker-compose を、COMET-II-X のコアのビルドに Haxe（lix）と Task を使います。
 
    ```bash
    ./all.sh
