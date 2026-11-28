@@ -1,50 +1,61 @@
-# React + TypeScript + Vite
+# tia-nn.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+個人のポートフォリオサイトです。<https://tia-nn.github.io/>
 
-Currently, two official plugins are available:
+経歴・スキル・作ったもの・連絡先を1ページにまとめています。作品のうち次の2つは別リポジトリで開発していて、このサイトの中に同梱して公開しています。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| 作品 | 内容 | リポジトリ | 公開パス |
+| --- | --- | --- | --- |
+| cpu-showcase | CPU 回路シミュレーター（SystemVerilog → Verilator → emscripten） | [tia-nn/cpu-showcase](https://github.com/tia-nn/cpu-showcase) | `/cpu-showcase/` |
+| PDF-Writer | テキストで編集する PDF ライブエディタ（Antlr4 + Monaco Editor） | [tia-nn/PDF-Writer](https://github.com/tia-nn/PDF-Writer) | `/pdf-writer/` |
 
-## Expanding the ESLint configuration
+## 技術スタック
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+React 19 / TypeScript / Vite 6 / Tailwind CSS v4 (beta) / devicon
 
-- Configure the top-level `parserOptions` property like this:
+## ディレクトリ構成
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```
+src/
+  App.tsx              セクションを並べるだけのレイアウト
+  sections/            BusinessCard / Timeline / Skills / Portfolio / Contact / Footer
+  components/Link.tsx  共通のリンクスタイル
+public/
+  cpu-showcase/        サブモジュールのビルド成果物（all.sh が配置）
+  pdf-writer/          同上
+PDF-Writer/, cpu-showcase/   git submodule
+dist/                  ビルド結果。GitHub Pages 配信用にコミットしている
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## 開発
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+npm install
+npm run dev
 ```
+
+## ビルドとデプロイ
+
+1. サブモジュールの作品をビルドして `public/` に配置します。PDF-Writer の ANTLR パーサ生成に docker-compose を使います。
+
+   ```bash
+   ./all.sh
+   ```
+
+2. サイト本体をビルドします（`dist/` に出力）。
+
+   ```bash
+   npm run build
+   ```
+
+3. ローカルで確認します（<http://localhost:8000>）。
+
+   ```bash
+   ./test.sh
+   ```
+
+4. `dist/` をコミットしてから、`pages` ブランチへ subtree push します。
+
+   ```bash
+   ./deploy.sh
+   ```
