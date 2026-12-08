@@ -15,10 +15,10 @@ export default function Portfolio() {
                 <img src={cometImg} className="transition hover:scale-110 active:scale-110 rounded-lg border shadow-md" />
             </a>
             <p className="m-4">
-                COMET II/X シミュレータ。IPA の COMET II を OS が載るように拡張中。今は CPU コアのシミュレータまで。
+                COMET II/X シミュレータ。IPA の COMET II を OS が載るように拡張中。割り込み・ディスプレイや、CASL II/X アセンブラ付きのマルチファイルエディタまで動きます。
                 <br />
                 <span className="text-sm">
-                    made with: Haxe, TypeScript, React.js, TailwindCSS, Vite
+                    made with: Haxe, TypeScript, React.js, TailwindCSS, Vite, CodeMirror
                 </span>
             </p>
         </div>

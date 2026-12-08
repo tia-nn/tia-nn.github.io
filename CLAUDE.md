@@ -16,7 +16,7 @@
 - `src/App.tsx` が `src/sections/*` を縦に並べるだけの1ページ構成。ルーティングはない。
 - 文言はすべて日本語。UI テキストを変えるときは既存のくだけた口調に合わせる。
 - `public/pdf-writer/`、`public/cpu-showcase/`、`public/comet-ii-x/` は `all.sh` が生成するビルド成果物。手で編集しない。直すなら各サブモジュールのリポジトリ側で直す。
-- COMET-II-X は `stage1` タグに固定している。サイト内のサブパスで配信するための base（`/comet-ii-x/`）は、サブモジュール側の設定を変えずに `all.sh` から `vite build --base` で渡している。
+- COMET-II-X をサイト内のサブパスで配信するための base（`/comet-ii-x/`）は、サブモジュール側の設定を変えずに `all.sh` から `vite build --base` で渡している。
 - TypeScript は typescript-eslint の対応範囲（`<6.1.0`）に合わせて 6.0 系に留めている。
 - `dist/` は GitHub Pages 用にあえてコミットしている（`.gitignore` 参照）。ソースを変更したら `npm run build` して `dist/` も一緒にコミットする。
 - `src/sections/Portfolio.tsx` は `'/cpu-showcase/index.html?url'` のように `public/` 内のファイルを import している。`public/` にファイルがないとビルドが通らない。
